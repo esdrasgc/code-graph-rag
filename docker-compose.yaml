@@ -1,12 +1,19 @@
 services:
   memgraph:
     image: memgraph/memgraph-mage
+    restart: always
     ports:
       - "${MEMGRAPH_PORT:-7687}:7687"
       - "${MEMGRAPH_HTTP_PORT:-7444}:7444"
+    volumes:
+      - memgraph-data:/var/lib/memgraph
   lab:
     image: memgraph/lab
+    restart: always
     ports:
       - "${LAB_PORT:-3000}:3000"
     environment:
       QUICK_CONNECT_MG_HOST: memgraph
+
+volumes:
+  memgraph-data:
